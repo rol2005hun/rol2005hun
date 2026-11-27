@@ -2,7 +2,7 @@
   <div class="about-app">
     <div class="about-header">
       <div class="os-logo">
-        <Icon name="mdi:desktop-mac" size="48" />
+        <Icon name="ph:desktop-fill" size="48" />
       </div>
       <div class="os-info">
         <h1>ranzakOS</h1>
@@ -60,12 +60,12 @@
 
         <div class="legacy-buttons">
           <button class="legacy-btn v1" @click="bootLegacy('https://v1.ranzak.dev')">
-            <Icon name="lucide:monitor" size="20" />
+            <Icon name="ph:monitor-fill" size="20" />
             <span>ranzakOS v1</span>
           </button>
 
           <button class="legacy-btn v2" @click="bootLegacy('https://v2.ranzak.dev')">
-            <Icon name="lucide:monitor" size="20" />
+            <Icon name="ph:monitor-fill" size="20" />
             <span>ranzakOS v2</span>
           </button>
         </div>
@@ -75,7 +75,7 @@
         <h2>{{ $t('os.apps.about.credits') }}</h2>
         <p class="credits-text">{{ $t('os.apps.about.creditsText') }}</p>
         <div class="author-credits">
-          <Icon name="mdi:laptop-mac" size="20" />
+          <Icon name="ph:laptop-fill" size="20" />
           <i18n-t keypath="os.apps.about.developedByLine" tag="span">
             <template #author>
               <strong>ranzak</strong>
@@ -88,14 +88,14 @@
             {{ $t('os.apps.about.contactMe') }}
           </button>
           <a href="https://github.com/rol2005hun" target="_blank" rel="noopener noreferrer">
-            <Icon name="mdi:github" size="20" />
+            <Icon name="ph:github-logo-fill" size="20" />
             GitHub
           </a>
           <a
             href="https://www.linkedin.com/in/roland-adalbert-rany%C3%A1k-9a2726373/"
             target="_blank"
             rel="noopener noreferrer">
-            <Icon name="mdi:linkedin" size="20" />
+            <Icon name="ph:linkedin-logo-fill" size="20" />
             LinkedIn
           </a>
         </div>

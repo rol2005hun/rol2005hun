@@ -19,6 +19,12 @@ export default defineNuxtConfig({
   srcDir: 'app/',
   serverDir: 'server/',
   modules: ['@pinia/nuxt', '@nuxt/eslint', '@nuxt/icon'],
+  icon: {
+    clientBundle: {
+      scan: true,
+      sizeLimitKb: 512
+    }
+  },
   css: ['@/assets/scss/main.scss'],
   nitro: {
     experimental: {
