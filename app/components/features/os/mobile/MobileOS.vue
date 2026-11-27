@@ -78,6 +78,11 @@ const closeApp = () => {
 onMounted(() => {
   updateTime();
   timer = setInterval(updateTime, 1000);
+
+  if (import.meta.client && !localStorage.getItem('ranzakos_about_seen')) {
+    localStorage.setItem('ranzakos_about_seen', '1');
+    activeAppId.value = 'about';
+  }
 });
 
 onUnmounted(() => {

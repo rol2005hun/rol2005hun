@@ -3,6 +3,18 @@
   "subtitle": "Latest OS updates and features",
   "empty": "No versions available.",
   "history": {
+    "2026-11-28": {
+      "version": "3.8.0",
+      "title": "Virtual Filesystem, New Widgets & Projects Overhaul",
+      "changes": [
+        "Shared <strong>Virtual Filesystem</strong> (stored in localStorage) with a new responsive <strong>Files</strong> app.",
+        "<strong>Notepad</strong> and <strong>Paint</strong> integration: save and open files directly from the virtual filesystem.",
+        "Added new desktop <strong>Music Player</strong> and <strong>To-Do</strong> widgets, plus a Windows-style floating <strong>Clock & Calendar</strong> flyout on the taskbar.",
+        "Redesigned <strong>Projects</strong> and <strong>Contact</strong> apps with live search and 3 new projects: <strong>ranzaKord</strong>, <strong>ranzaKube</strong>, and <strong>ranzaKonnect</strong>.",
+        "<strong>Terminal</strong> custom right-click context menu (Copy / Paste) and server-side ASCII art support.",
+        "First-visit About welcome notice, app loading states, floating taskbar layout fixes, and mobile responsiveness improvements."
+      ]
+    },
     "2026-05-13-2": {
       "version": "3.7.2",
       "title": "Calendar UI Modernization",

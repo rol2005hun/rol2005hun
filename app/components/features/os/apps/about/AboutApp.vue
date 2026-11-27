@@ -7,7 +7,7 @@
       <div class="os-info">
         <h1>ranzakOS</h1>
         <div class="version-row">
-          <p class="version">{{ $t('os.apps.about.version') }}: 1.0.1 (Build 2026.03)</p>
+          <p class="version">{{ $t('os.apps.about.version') }}: 3.8.0 (Build 2026.11)</p>
           <button class="changelog-btn" @click="openChangelog">
             <Icon name="ph:list-dashes-bold" size="14" />
             {{ $t('os.apps.about.viewChangelog') }}
@@ -18,6 +18,20 @@
     </div>
 
     <div class="about-content">
+      <div class="welcome-banner">
+        <div class="welcome-icon">
+          <Icon name="ph:sparkle-fill" size="24" />
+        </div>
+        <div class="welcome-body">
+          <h3>{{ $t('os.apps.about.welcomeTitle') }}</h3>
+          <p>{{ $t('os.apps.about.welcomeNotice') }}</p>
+          <button class="welcome-feedback-btn" @click="openContact">
+            <Icon name="ph:chat-circle-text-fill" size="16" />
+            <span>{{ $t('os.apps.about.sendFeedback') }}</span>
+          </button>
+        </div>
+      </div>
+
       <div class="info-section">
         <h2>{{ $t('os.apps.about.systemInfo') }}</h2>
         <div class="info-grid">
@@ -62,10 +76,11 @@
         <p class="credits-text">{{ $t('os.apps.about.creditsText') }}</p>
         <div class="author-credits">
           <Icon name="mdi:laptop-mac" size="20" />
-          <span>
-            {{ $t('os.apps.about.developedBy') }}:
-            <strong>❤️ ranzak 💖</strong>
-          </span>
+          <i18n-t keypath="os.apps.about.developedByLine" tag="span">
+            <template #author>
+              <strong>ranzak</strong>
+            </template>
+          </i18n-t>
         </div>
         <div class="links">
           <button class="os-button contact-me-btn" @click="openContact">
@@ -155,6 +170,75 @@ const openContact = () => {
   background-color: var(--os-window-bg);
   color: var(--os-text);
   overflow-y: auto;
+}
+
+.welcome-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 18px 20px;
+  border-radius: 16px;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--os-primary-color, #3b82f6) 18%, transparent),
+    rgba(255, 255, 255, 0.03)
+  );
+  border: 1px solid color-mix(in srgb, var(--os-primary-color, #3b82f6) 32%, transparent);
+  margin-bottom: 24px;
+
+  @media (max-width: 520px) {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .welcome-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--os-primary-color, #3b82f6) 22%, transparent);
+    color: var(--os-primary-color, #60a5fa);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .welcome-body {
+    flex: 1;
+
+    h3 {
+      margin: 0 0 6px 0;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    p {
+      margin: 0 0 12px 0;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: color-mix(in srgb, var(--os-text) 80%, transparent);
+    }
+  }
+
+  .welcome-feedback-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: none;
+    background: var(--os-primary-color, #3b82f6);
+    color: var(--os-primary-text, #fff);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.16s ease;
+
+    &:hover {
+      filter: brightness(1.1);
+      transform: translateY(-1px);
+    }
+  }
 }
 
 .about-header {

@@ -44,7 +44,10 @@
         </div>
       </div>
 
-      <div class="time-button" @click="openCalendar">
+      <div
+        class="time-button"
+        :class="{ active: desktopStore.isCalendarPopupOpen }"
+        @click.stop="desktopStore.toggleCalendarPopup()">
         <div class="time-widget">
           <div class="time-text">{{ currentTime }}</div>
           <div class="date-text">{{ currentDate }}</div>

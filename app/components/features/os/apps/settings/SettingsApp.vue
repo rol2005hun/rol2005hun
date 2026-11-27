@@ -1,30 +1,49 @@
 <template>
   <div class="settings-app">
-    <div
-      ref="scrollContainer"
-      class="sidebar"
-      @mousedown="onMouseDown"
-      @mouseleave="onMouseLeave"
-      @mouseup="onMouseUp"
-      @mousemove="onMouseMove">
-      <ul>
-        <li :class="{ active: activeTab === 'appearance' }" @click="activeTab = 'appearance'">
-          <Icon name="ph:paint-brush-broad-fill" class="icon" />
-          {{ $t('os.apps.settings.appearance') }}
-        </li>
-        <li :class="{ active: activeTab === 'wallpaper' }" @click="activeTab = 'wallpaper'">
-          <Icon name="ph:image-fill" class="icon" />
-          {{ $t('os.apps.settings.wallpaper') }}
-        </li>
-        <li :class="{ active: activeTab === 'language' }" @click="activeTab = 'language'">
-          <Icon name="ph:globe-hemisphere-west-fill" class="icon" />
-          {{ $t('os.apps.settings.language') }}
-        </li>
-        <li :class="{ active: activeTab === 'system' }" @click="activeTab = 'system'">
-          <Icon name="ph:cpu-fill" class="icon" />
-          {{ $t('os.apps.settings.system') }}
-        </li>
-      </ul>
+    <div class="sidebar-wrapper">
+      <button
+        v-show="canScrollLeft"
+        type="button"
+        class="scroll-nav-btn left"
+        aria-label="Scroll left"
+        @click="scrollSidebar(-1)">
+        <Icon name="ph:caret-left-bold" />
+      </button>
+      <div
+        ref="scrollContainer"
+        class="sidebar"
+        @scroll="updateScrollButtons"
+        @mousedown="onMouseDown"
+        @mouseleave="onMouseLeave"
+        @mouseup="onMouseUp"
+        @mousemove="onMouseMove">
+        <ul>
+          <li :class="{ active: activeTab === 'appearance' }" @click="activeTab = 'appearance'">
+            <Icon name="ph:paint-brush-broad-fill" class="icon" />
+            {{ $t('os.apps.settings.appearance') }}
+          </li>
+          <li :class="{ active: activeTab === 'wallpaper' }" @click="activeTab = 'wallpaper'">
+            <Icon name="ph:image-fill" class="icon" />
+            {{ $t('os.apps.settings.wallpaper') }}
+          </li>
+          <li :class="{ active: activeTab === 'language' }" @click="activeTab = 'language'">
+            <Icon name="ph:globe-hemisphere-west-fill" class="icon" />
+            {{ $t('os.apps.settings.language') }}
+          </li>
+          <li :class="{ active: activeTab === 'system' }" @click="activeTab = 'system'">
+            <Icon name="ph:cpu-fill" class="icon" />
+            {{ $t('os.apps.settings.system') }}
+          </li>
+        </ul>
+      </div>
+      <button
+        v-show="canScrollRight"
+        type="button"
+        class="scroll-nav-btn right"
+        aria-label="Scroll right"
+        @click="scrollSidebar(1)">
+        <Icon name="ph:caret-right-bold" />
+      </button>
     </div>
     <div class="content">
       <transition name="fade-slide" mode="out-in">
@@ -298,7 +317,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, watch } from 'vue';
+import { ref, watch, onMounted, onUnmounted, nextTick } from 'vue';
 import { useThemeStore } from '@/stores/features/os/useThemeStore';
 import { useLanguageStore } from '@/stores/features/os/useLanguageStore';
 import { useDesktopStore } from '@/stores/features/os/useDesktopStore';
@@ -310,6 +329,30 @@ const desktopStore = useDesktopStore();
 const activeTab = ref<'appearance' | 'wallpaper' | 'language' | 'system'>('appearance');
 
 const scrollContainer = ref<HTMLElement | null>(null);
+const canScrollLeft = ref(false);
+const canScrollRight = ref(false);
+
+const updateScrollButtons = () => {
+  const el = scrollContainer.value;
+  if (!el) return;
+  canScrollLeft.value = el.scrollLeft > 4;
+  canScrollRight.value = el.scrollLeft + el.clientWidth < el.scrollWidth - 4;
+};
+
+const scrollSidebar = (direction: -1 | 1) => {
+  const el = scrollContainer.value;
+  if (!el) return;
+  el.scrollBy({ left: direction * 180, behavior: 'smooth' });
+};
+
+onMounted(() => {
+  nextTick(updateScrollButtons);
+  window.addEventListener('resize', updateScrollButtons);
+});
+
+onUnmounted(() => {
+  window.removeEventListener('resize', updateScrollButtons);
+});
 
 let isDown = false;
 let startX = 0;
@@ -423,6 +466,57 @@ const handleFileUpload = (event: Event) => {
   }
 }
 
+.sidebar-wrapper {
+  display: flex;
+  flex-shrink: 0;
+  position: relative;
+
+  @media (max-width: 768px) {
+    width: 100%;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.2);
+    border-bottom: 1px solid var(--os-border-color, var(--os-border-color));
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+}
+
+.scroll-nav-btn {
+  display: none;
+
+  @media (max-width: 768px) {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 5;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(15, 17, 24, 0.85);
+    backdrop-filter: blur(8px);
+    color: var(--os-text, #fff);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+    transition: all 0.15s ease;
+
+    &:active {
+      transform: translateY(-50%) scale(0.92);
+    }
+
+    &.left {
+      left: 6px;
+    }
+
+    &.right {
+      right: 6px;
+    }
+  }
+}
+
 .sidebar {
   width: 220px;
   background: rgba(0, 0, 0, 0.2);
@@ -434,11 +528,14 @@ const handleFileUpload = (event: Event) => {
   -webkit-backdrop-filter: blur(10px);
 
   @media (max-width: 768px) {
-    width: 100vw;
+    width: 100%;
     max-width: 100%;
     padding: 12px 0;
+    background: transparent;
     border-right: none;
-    border-bottom: 1px solid var(--os-border-color, var(--os-border-color));
+    border-bottom: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
     display: flex;
     overflow-x: auto;
     overflow-y: hidden;

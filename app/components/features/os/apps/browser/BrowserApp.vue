@@ -244,6 +244,8 @@ const saveHistory = () => {
   width: 100%;
   height: 100%;
   border: none;
+  pointer-events: auto;
+  touch-action: auto;
 }
 
 .empty-state {

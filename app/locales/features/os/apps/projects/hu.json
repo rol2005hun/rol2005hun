@@ -1,5 +1,6 @@
 {
   "name": "Projektek",
+  "searchPlaceholder": "Projektek keresése...",
   "githubInfo": "Rengeteg más projekt is megtalálható a {githubLink}, túl sok lenne itt mindet felsorolni, nézz rá arra is!",
   "githubLinkText": "GitHubomon",
   "backToProjects": "Vissza a projektekhez",
@@ -64,6 +65,33 @@
       "description": "A NEXUS egy böngésző-alapú nyomozós szimuláció, ahol digitális detektívként játszol. Használj profi eszközöket kibertámadások felderítéséhez, elemezz bizonyítékokat, és leplezz le összeesküvéseket reális szituációkon keresztül!",
       "stack": "Technológiák: Nuxt 4, Vue 3, TypeScript, SCSS, Pinia, Node.js, MongoDB, JWT",
       "features": "Funkciók: Teljes OS szimuláció, SecureMail (Email kliens), CipherChat (titkosított chat), CryptoCracker (dekódoló eszköz), Evidence Locker (bizonyíték tároló)."
+    }
+  },
+  "ranzaKord": {
+    "title": "ranzaKord",
+    "description": "Self-hosted zenehallgató alkalmazás minimális beállítással.",
+    "details": {
+      "description": "A ranzaKord egy saját szerveren futtatható (self-hosted) zenehallgató app, amelyet úgy terveztem, hogy felesleges bonyodalmak nélkül, azonnal használható legyen.",
+      "setup": "Telepítés: Minimális konfigurációt igényel — elég megadni a zenék forrását, és már szól is a lejátszás.",
+      "features": "Funkciók: Saját zenei könyvtár kezelése, letisztult lejátszó felület, gyors indítás és egyszerű karbantartás."
+    }
+  },
+  "ranzaKube": {
+    "title": "ranzaKube",
+    "description": "Konzolos élmény böngészőben, telefonnal vagy tablettel vezérelve.",
+    "details": {
+      "description": "A ranzaKube egy otthoni konzolos játékélményt nyújtó rendszer, amely a telefonodat vagy tabletedet alakítja át vezeték nélküli játékvezérlővé.",
+      "modes": "Kontroller módok: Klasszikus gamepad (Controller), kormányzás giroszkóppal (Steering Mode), valamint a Nintendo Wii-hez hasonló mutató (Pointer) mód.",
+      "features": "Funkciók: Valós idejű mobil-PC kapcsolat, több vezérlési mód egy appban, nagy képernyős konzolos kezelőfelület."
+    }
+  },
+  "ranzaKonnect": {
+    "title": "ranzaKonnect",
+    "description": "Saját OpenID Connect (OIDC) és OAuth 2.0 hitelesítési szolgáltatás.",
+    "details": {
+      "description": "A ranzaKonnect egy központi OAuth 2.0 / OpenID Connect (OIDC) identitásszolgáltató a ranzak.dev ökoszisztéma alkalmazásaihoz (issuer: https://konnect.ranzak.dev).",
+      "protocols": "Támogatott szabványok: Authorization Code (PKCE S256 & plain), Refresh Token, Client Credentials, RS256 ID Token aláírás és JWKS kulcs-végpont.",
+      "features": "Scope-ok és claim-ek: openid, profile, email, offline_access; client_secret_basic / client_secret_post / none hitelesítési módok és token visszavonás."
     }
   },
   "deik": {

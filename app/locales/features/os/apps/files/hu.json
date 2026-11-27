@@ -1,0 +1,19 @@
+{
+  "name": "Fájlok",
+  "newFolder": "Új mappa",
+  "rename": "Átnevezés",
+  "delete": "Törlés",
+  "open": "Megnyitás",
+  "emptyFolder": "Ez a mappa üres",
+  "documents": "Dokumentumok",
+  "pictures": "Képek",
+  "downloads": "Letöltések",
+  "confirmDelete": "Biztosan törölni szeretnéd ezt az elemet?",
+  "renamePrompt": "Add meg az új nevet:",
+  "newFolderName": "Új mappa",
+  "saveToFiles": "Mentés fájlokba",
+  "openFromFiles": "Megnyitás fájlokból",
+  "untitled": "Névtelen",
+  "noFiles": "Nincs fájl",
+  "itemsCount": "{count} elem"
+}

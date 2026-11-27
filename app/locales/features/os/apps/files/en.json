@@ -1,0 +1,19 @@
+{
+  "name": "Files",
+  "newFolder": "New Folder",
+  "rename": "Rename",
+  "delete": "Delete",
+  "open": "Open",
+  "emptyFolder": "This folder is empty",
+  "documents": "Documents",
+  "pictures": "Pictures",
+  "downloads": "Downloads",
+  "confirmDelete": "Are you sure you want to delete this item?",
+  "renamePrompt": "Enter new name:",
+  "newFolderName": "New Folder",
+  "saveToFiles": "Save to Files",
+  "openFromFiles": "Open from Files",
+  "untitled": "Untitled",
+  "noFiles": "No files found",
+  "itemsCount": "{count} items"
+}

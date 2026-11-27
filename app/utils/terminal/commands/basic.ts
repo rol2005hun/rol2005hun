@@ -163,7 +163,7 @@ export const asciiCommand: TerminalCommand = {
     }
     try {
       const response = await fetch(
-        `https://asciified.thelicato.io/api/v2/ascii?text=${encodeURIComponent(text)}`
+        `/api/terminal/ascii?text=${encodeURIComponent(text)}`
       );
 
       if (!response.ok) throw new Error('Fetch failed');

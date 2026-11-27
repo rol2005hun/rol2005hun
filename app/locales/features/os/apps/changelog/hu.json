@@ -3,6 +3,18 @@
   "subtitle": "Legújabb OS frissítések és funkciók",
   "empty": "Nincs elérhető változat.",
   "history": {
+    "2026-11-28": {
+      "version": "3.8.0",
+      "title": "Virtuális Fájlrendszer, Új Widgetek & Projektek",
+      "changes": [
+        "Közös <strong>Virtuális Fájlrendszer</strong> (localStorage alapon) és új, reszponzív <strong>Fájlok</strong> alkalmazás.",
+        "<strong>Jegyzettömb</strong> és <strong>Paint</strong> integráció: fájlok mentése és megnyitása közvetlenül a virtuális tárhelyről.",
+        "Új asztali <strong>Zenelejátszó</strong> és <strong>Teendők (To-Do)</strong> widgetek, valamint Windows-stílusú lebegő <strong>Óra és Naptár</strong> panel a tálcán.",
+        "Teljesen megújult <strong>Projektek</strong> és <strong>Kapcsolat</strong> alkalmazások, keresővel és 3 új projekttel: <strong>ranzaKord</strong>, <strong>ranzaKube</strong>, <strong>ranzaKonnect</strong>.",
+        "<strong>Terminál</strong> saját jobb klikk menü (Copy / Paste) és szerveroldali ASCII art generálás.",
+        "Első belépéskor automatikus üdvözlő Névjegy, app betöltő animációk, lebegő tálca javítások és mobil reszponzivitási finomítások."
+      ]
+    },
     "2026-05-13-2": {
       "version": "1.6.2",
       "title": "Naptár UI Modernizálás",

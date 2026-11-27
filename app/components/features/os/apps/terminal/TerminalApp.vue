@@ -1,5 +1,9 @@
 <template>
-  <div ref="terminalContainer" class="app-container terminal-app" @click="focusInput">
+  <div
+    ref="terminalContainer"
+    class="app-container terminal-app"
+    @click="handleContainerClick"
+    @contextmenu.prevent.stop="openContextMenu">
     <div class="output">
       <div v-for="(line, i) in history" :key="i" class="line">
         <span v-if="line.prompt" class="prompt">{{ line.prompt }}</span>
@@ -28,6 +32,27 @@
         @keydown.up.prevent="navigateHistory(1)"
         @keydown.down.prevent="navigateHistory(-1)" />
     </div>
+
+    <div
+      v-if="contextMenu.visible"
+      class="terminal-context-menu"
+      :style="{ top: contextMenu.y + 'px', left: contextMenu.x + 'px' }"
+      @click.stop
+      @contextmenu.prevent.stop>
+      <button type="button" class="ctx-btn" :disabled="!hasSelection" @click="copySelection">
+        <Icon name="ph:copy-bold" />
+        <span>Copy</span>
+      </button>
+      <button type="button" class="ctx-btn" @click="pasteFromClipboard">
+        <Icon name="ph:clipboard-text-bold" />
+        <span>Paste</span>
+      </button>
+    </div>
+    <div
+      v-if="contextMenu.visible"
+      class="terminal-ctx-backdrop"
+      @click="closeContextMenu"
+      @contextmenu.prevent="closeContextMenu" />
   </div>
 </template>
 
@@ -69,6 +94,83 @@ onMounted(async () => {
 
 const focusInput = () => {
   cmdInput.value?.focus();
+};
+
+const contextMenu = ref({
+  visible: false,
+  x: 0,
+  y: 0
+});
+const selectedTextSnapshot = ref('');
+const hasSelection = computed(() => selectedTextSnapshot.value.length > 0);
+
+const getCurrentSelection = (): string => {
+  const input = cmdInput.value;
+  if (
+    input &&
+    document.activeElement === input &&
+    input.selectionStart !== null &&
+    input.selectionEnd !== null &&
+    input.selectionStart !== input.selectionEnd
+  ) {
+    return input.value.slice(input.selectionStart, input.selectionEnd);
+  }
+  return window.getSelection()?.toString() || '';
+};
+
+const handleContainerClick = () => {
+  if (contextMenu.value.visible) {
+    closeContextMenu();
+  }
+  if (window.getSelection()?.toString()) return;
+  focusInput();
+};
+
+const openContextMenu = (e: MouseEvent) => {
+  selectedTextSnapshot.value = getCurrentSelection();
+  const x = Math.min(e.clientX, window.innerWidth - 160);
+  const y = Math.min(e.clientY, window.innerHeight - 100);
+  contextMenu.value = {
+    visible: true,
+    x: Math.max(8, x),
+    y: Math.max(8, y)
+  };
+};
+
+const closeContextMenu = () => {
+  contextMenu.value.visible = false;
+};
+
+const copySelection = async () => {
+  const text = selectedTextSnapshot.value || getCurrentSelection();
+  closeContextMenu();
+  if (!text) return;
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch {
+    // Clipboard access denied
+  }
+};
+
+const pasteFromClipboard = async () => {
+  closeContextMenu();
+  try {
+    const text = await navigator.clipboard.readText();
+    if (!text) return;
+    const input = cmdInput.value;
+    if (input && input.selectionStart !== null && input.selectionEnd !== null) {
+      const start = input.selectionStart;
+      const end = input.selectionEnd;
+      command.value = command.value.slice(0, start) + text + command.value.slice(end);
+      await nextTick();
+      input.setSelectionRange(start + text.length, start + text.length);
+    } else {
+      command.value += text;
+    }
+    focusInput();
+  } catch {
+    focusInput();
+  }
 };
 
 const scrollToBottom = async () => {
@@ -211,6 +313,8 @@ const handleEnter = async () => {
   overflow-y: auto;
   display: flex;
   flex-direction: column;
+  user-select: text;
+  -webkit-user-select: text;
 }
 
 .output {
@@ -257,5 +361,52 @@ input {
   flex: 1;
   outline: none;
   caret-color: #58a6ff;
+}
+
+.terminal-context-menu {
+  position: fixed;
+  z-index: 9999;
+  min-width: 145px;
+  padding: 5px;
+  border-radius: 10px;
+  background: rgba(22, 27, 34, 0.96);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ctx-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 7px;
+  border: none;
+  background: transparent;
+  color: #e6edf3;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.12s ease;
+
+  &:hover:not(:disabled) {
+    background: rgba(88, 166, 255, 0.18);
+  }
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+}
+
+.terminal-ctx-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
 }
 </style>

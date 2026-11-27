@@ -1,5 +1,6 @@
 {
   "name": "Projects",
+  "searchPlaceholder": "Search projects...",
   "githubInfo": "Many other projects can be found on my {githubLink}, it would be too much to list them all here, definitely check it out!",
   "githubLinkText": "GitHub",
   "backToProjects": "Back to Projects",
@@ -64,6 +65,33 @@
       "description": "NEXUS is a web-based investigation simulation where you play as a digital detective. Using professional-grade tools, investigate cyber crimes, analyze digital evidence, and uncover conspiracies in realistic scenarios.",
       "stack": "Tech Stack: Nuxt 4, Vue 3, TypeScript, SCSS, Pinia, Node.js, MongoDB, JWT",
       "features": "Features: Full Laptop Simulation, SecureMail, CipherChat, CryptoCracker (decryption tool), Evidence Locker, File Reader."
+    }
+  },
+  "ranzaKord": {
+    "title": "ranzaKord",
+    "description": "Self-hosted music streaming app requiring minimal setup.",
+    "details": {
+      "description": "ranzaKord is a self-hosted music player built to work out of the box without complicated configuration.",
+      "setup": "Setup: Requires minimal configuration — just point it to your music library and start listening.",
+      "features": "Features: Personal music library management, clean player UI, fast startup, and effortless maintenance."
+    }
+  },
+  "ranzaKube": {
+    "title": "ranzaKube",
+    "description": "Console-like gaming experience controlled with your phone or tablet.",
+    "details": {
+      "description": "ranzaKube brings a living-room console experience by turning your smartphone or tablet into a wireless game controller.",
+      "modes": "Controller Modes: Classic gamepad (Controller), gyro-based steering wheel (Steering Mode), and a Nintendo Wii-style motion Pointer controller.",
+      "features": "Features: Real-time mobile-to-screen sync, multiple input modes in one controller, and a TV/console-friendly UI."
+    }
+  },
+  "ranzaKonnect": {
+    "title": "ranzaKonnect",
+    "description": "Self-hosted OpenID Connect (OIDC) and OAuth 2.0 identity provider.",
+    "details": {
+      "description": "ranzaKonnect is a centralized OAuth 2.0 / OpenID Connect (OIDC) authentication provider for the ranzak.dev ecosystem (issuer: https://konnect.ranzak.dev).",
+      "protocols": "Supported Flows & Crypto: Authorization Code (PKCE S256 & plain), Refresh Token, Client Credentials, RS256 ID token signing, and JWKS endpoint.",
+      "features": "Scopes & Auth: openid, profile, email, offline_access; supports client_secret_basic, client_secret_post, none, and token revocation."
     }
   },
   "deik": {

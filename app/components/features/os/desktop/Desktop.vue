@@ -4,7 +4,7 @@
     :class="[desktopStore.taskbarPosition, { floating: desktopStore.isTaskbarFloating }]"
     @click.self="handleDesktopClick"
     @mousedown.self="startSelection"
-    @contextmenu.prevent="openContextMenu">
+    @contextmenu="openContextMenu">
     <div
       v-if="contextMenu.isOpen"
       class="context-menu"
@@ -20,7 +20,7 @@
       class="desktop-surface"
       @click.self="handleDesktopClick"
       @mousedown.self="startSelection"
-      @contextmenu.prevent="openContextMenu">
+      @contextmenu="openContextMenu">
       <div v-if="isSelecting" class="selection-box" :style="selectionBoxStyle" />
 
       <DesktopWidgets />
@@ -46,6 +46,10 @@
       <ControlCenter v-if="desktopStore.isControlCenterOpen" class="control-center-panel" />
     </Transition>
 
+    <Transition name="slide-up">
+      <CalendarPopup v-if="desktopStore.isCalendarPopupOpen" class="calendar-popup-panel" />
+    </Transition>
+
     <Transition name="fade">
       <GlobalSearch v-if="desktopStore.isSearchOpen" />
     </Transition>
@@ -57,6 +61,7 @@ import { ref, reactive, computed, onMounted, onUnmounted, nextTick } from 'vue';
 import Taskbar from '@/components/features/os/taskbar/Taskbar.vue';
 import StartMenu from '@/components/features/os/desktop/StartMenu.vue';
 import ControlCenter from '@/components/features/os/desktop/ControlCenter.vue';
+import CalendarPopup from '@/components/features/os/desktop/CalendarPopup.vue';
 import GlobalSearch from '@/components/features/os/desktop/GlobalSearch.vue';
 import DesktopWidgets from '@/components/features/os/desktop/DesktopWidgets.vue';
 import WindowFrame from '@/components/features/os/window/WindowFrame.vue';
@@ -75,6 +80,15 @@ const contextMenu = reactive({
 });
 
 const openContextMenu = (e: MouseEvent) => {
+  const target = e.target as HTMLElement;
+  if (
+    target.closest(
+      '.window-container, .taskbar-container, .start-menu-panel, .control-center-panel'
+    )
+  ) {
+    return;
+  }
+  e.preventDefault();
   desktopStore.closeStartMenu();
   contextMenu.x = e.clientX;
   contextMenu.y = e.clientY;
@@ -90,6 +104,7 @@ let isDragging = false;
 const handleDesktopClick = () => {
   desktopStore.closeStartMenu();
   desktopStore.closeControlCenter();
+  desktopStore.closeCalendarPopup();
   closeContextMenu();
   if (!isDragging) {
     desktopStore.clearSelection();
@@ -104,12 +119,24 @@ onMounted(() => {
       target.closest('.taskbar-container') ||
       target.closest('.window-container') ||
       target.closest('.start-menu-panel') ||
-      target.closest('.control-center-panel')
+      target.closest('.control-center-panel') ||
+      target.closest('.calendar-popup-panel')
     ) {
       return;
     }
     handleDesktopClick();
   });
+
+  if (import.meta.client && !localStorage.getItem('ranzakos_about_seen')) {
+    localStorage.setItem('ranzakos_about_seen', '1');
+    windowStore.openWindow({
+      id: 'about-welcome',
+      appId: 'about',
+      titleKey: 'os.apps.about.name',
+      width: 720,
+      height: 580
+    });
+  }
 });
 
 const refreshDesktop = async () => {
@@ -264,6 +291,7 @@ onUnmounted(() => {
     padding-bottom: 48px;
     &.floating {
       padding-bottom: 0;
+      --os-max-height: calc(100% - 68px);
     }
   }
   &.top {
@@ -271,6 +299,8 @@ onUnmounted(() => {
     padding-top: 48px;
     &.floating {
       padding-top: 0;
+      --os-max-top: 68px;
+      --os-max-height: calc(100% - 68px);
     }
   }
   &.left {
@@ -278,6 +308,8 @@ onUnmounted(() => {
     padding-left: 72px;
     &.floating {
       padding-left: 0;
+      --os-max-left: 92px;
+      --os-max-width: calc(100% - 92px);
     }
   }
   &.right {
@@ -285,6 +317,7 @@ onUnmounted(() => {
     padding-right: 72px;
     &.floating {
       padding-right: 0;
+      --os-max-width: calc(100% - 92px);
     }
   }
 }
@@ -333,6 +366,16 @@ onUnmounted(() => {
   z-index: 9999;
 
   .bottom & {
+    bottom: 60px;
+    left: 12px;
+    transform: scale(1);
+
+    &.slide-up-enter-from,
+    &.slide-up-leave-to {
+      transform: translateY(20px) scale(0.95);
+    }
+  }
+  .bottom.floating & {
     bottom: 72px;
     left: 50%;
     transform: translateX(calc(-50% - 180px)) scale(1);
@@ -343,6 +386,16 @@ onUnmounted(() => {
     }
   }
   .top & {
+    top: 60px;
+    left: 12px;
+    transform: scale(1);
+
+    &.slide-up-enter-from,
+    &.slide-up-leave-to {
+      transform: translateY(-20px) scale(0.95);
+    }
+  }
+  .top.floating & {
     top: 72px;
     left: 50%;
     transform: translateX(calc(-50% - 180px)) scale(1);
@@ -362,11 +415,22 @@ onUnmounted(() => {
   }
 }
 
-.control-center-panel {
+.control-center-panel,
+.calendar-popup-panel {
   position: absolute;
   z-index: 9999;
 
   .bottom & {
+    bottom: 60px;
+    right: 12px;
+    transform: scale(1);
+
+    &.slide-up-enter-from,
+    &.slide-up-leave-to {
+      transform: translateY(20px) scale(0.95);
+    }
+  }
+  .bottom.floating & {
     bottom: 72px;
     right: 50%;
     transform: translateX(calc(50% + 180px)) scale(1);
@@ -377,6 +441,16 @@ onUnmounted(() => {
     }
   }
   .top & {
+    top: 60px;
+    right: 12px;
+    transform: scale(1);
+
+    &.slide-up-enter-from,
+    &.slide-up-leave-to {
+      transform: translateY(-20px) scale(0.95);
+    }
+  }
+  .top.floating & {
     top: 72px;
     right: 50%;
     transform: translateX(calc(50% + 180px)) scale(1);

@@ -1,7 +1,10 @@
-﻿{
+{
   "name": "About",
   "version": "Version",
   "viewChangelog": "What's New",
+  "welcomeTitle": "Welcome to ranzakOS!",
+  "welcomeNotice": "This is an interactive portfolio application, not a real operating system. Feel free to try out the apps, widgets, and games — and let me know your feedback!",
+  "sendFeedback": "Send Feedback",
   "copyright": "© 2026 ranzak. All rights reserved.",
   "systemInfo": "System Information",
   "osType": "OS Type",
@@ -11,6 +14,7 @@
   "credits": "Credits",
   "creditsText": "ranzakOS is a web-based operating system designed to showcase web development skills and provide a unique portfolio experience.",
   "developedBy": "Developed by",
+  "developedByLine": "Developed by {author} with ❤️ & 💖",
   "contactMe": "Contact Me",
   "legacy": {
     "title": "Legacy Versions",

@@ -235,6 +235,8 @@ const goBack = (): void => {
   position: relative;
   flex: 1;
   width: 100%;
+  display: flex;
+  flex-direction: column;
 }
 
 .loading-overlay {
@@ -309,6 +311,8 @@ const goBack = (): void => {
   border: none;
   background: #000;
   display: block;
+  pointer-events: auto;
+  touch-action: auto;
 }
 
 .fade-enter-active,

@@ -173,10 +173,10 @@ const windowStyle = computed(() => {
   if (props.windowInfo.isMaximized) {
     return {
       zIndex: props.windowInfo.zIndex,
-      top: '0px',
-      left: '0px',
-      width: '100%',
-      height: '100%'
+      top: 'var(--os-max-top, 0px)',
+      left: 'var(--os-max-left, 0px)',
+      width: 'var(--os-max-width, 100%)',
+      height: 'var(--os-max-height, 100%)'
     };
   }
 

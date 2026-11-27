@@ -13,6 +13,7 @@ export interface DesktopIconItem {
 export const useDesktopStore = defineStore('os-desktop', () => {
   const isStartMenuOpen = ref(false);
   const isControlCenterOpen = ref(false);
+  const isCalendarPopupOpen = ref(false);
   const isSearchOpen = ref(false);
   const taskbarPositionCookie = useCookie<'bottom' | 'top' | 'left' | 'right'>('os-taskbar-pos', {
     default: () => 'bottom',
@@ -74,6 +75,7 @@ export const useDesktopStore = defineStore('os-desktop', () => {
     isStartMenuOpen.value = !isStartMenuOpen.value;
     if (isStartMenuOpen.value) {
       isControlCenterOpen.value = false;
+      isCalendarPopupOpen.value = false;
       isSearchOpen.value = false;
     }
   };
@@ -86,6 +88,7 @@ export const useDesktopStore = defineStore('os-desktop', () => {
     isControlCenterOpen.value = !isControlCenterOpen.value;
     if (isControlCenterOpen.value) {
       isStartMenuOpen.value = false;
+      isCalendarPopupOpen.value = false;
       isSearchOpen.value = false;
     }
   };
@@ -94,11 +97,25 @@ export const useDesktopStore = defineStore('os-desktop', () => {
     isControlCenterOpen.value = false;
   };
 
+  const toggleCalendarPopup = () => {
+    isCalendarPopupOpen.value = !isCalendarPopupOpen.value;
+    if (isCalendarPopupOpen.value) {
+      isStartMenuOpen.value = false;
+      isControlCenterOpen.value = false;
+      isSearchOpen.value = false;
+    }
+  };
+
+  const closeCalendarPopup = () => {
+    isCalendarPopupOpen.value = false;
+  };
+
   const toggleSearch = () => {
     isSearchOpen.value = !isSearchOpen.value;
     if (isSearchOpen.value) {
       isStartMenuOpen.value = false;
       isControlCenterOpen.value = false;
+      isCalendarPopupOpen.value = false;
     }
   };
 
@@ -239,6 +256,7 @@ export const useDesktopStore = defineStore('os-desktop', () => {
   return {
     isStartMenuOpen,
     isControlCenterOpen,
+    isCalendarPopupOpen,
     isSearchOpen,
     taskbarPosition,
     icons,
@@ -247,6 +265,8 @@ export const useDesktopStore = defineStore('os-desktop', () => {
     closeStartMenu,
     toggleControlCenter,
     closeControlCenter,
+    toggleCalendarPopup,
+    closeCalendarPopup,
     toggleSearch,
     closeSearch,
     setTaskbarPosition,

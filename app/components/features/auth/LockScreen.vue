@@ -214,6 +214,7 @@ const finishUnlock = () => {
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
+  gap: 2rem;
   height: 100%;
   width: 100%;
   color: #f8fafc;
@@ -230,6 +231,7 @@ const finishUnlock = () => {
     font-weight: 100;
     margin: 0;
     letter-spacing: -3px;
+    line-height: 1;
     filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.1));
   }
 
@@ -237,25 +239,27 @@ const finishUnlock = () => {
     font-size: min(4vw, 1.4rem);
     font-weight: 300;
     color: #94a3b8;
-    margin-top: -5px;
+    margin-top: 6px;
     text-transform: capitalize;
   }
 }
 
 @media (max-height: 700px), (max-width: 480px) {
-  .lock-screen-container {
-    padding: 2rem 1rem;
-    justify-content: space-around;
+  .lock-screen-content {
+    padding: 5vh 1.25rem 7vh;
+    justify-content: space-evenly;
+    gap: 1.5rem;
   }
   .clock-widget .time {
-    font-size: 4.5rem;
+    font-size: 4rem;
     letter-spacing: -1px;
   }
   .clock-widget .date {
-    font-size: 1.1rem;
+    font-size: 1.05rem;
+    margin-top: 4px;
   }
   .auth-wrapper {
-    gap: 1.5rem;
+    gap: 2.25rem;
   }
   .user-profile .avatar-container {
     width: 70px;

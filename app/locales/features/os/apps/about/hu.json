@@ -2,6 +2,9 @@
   "name": "Névjegy",
   "version": "Verzió",
   "viewChangelog": "Újdonságok",
+  "welcomeTitle": "Üdvözöllek a ranzakOS-ben!",
+  "welcomeNotice": "Ez egy interaktív portfólió alkalmazás, nem egy valódi operációs rendszer. Próbáld ki bátran az alkalmazásokat, widgeteket és játékokat — és ha bármilyen észrevételed van, jelezz vissza!",
+  "sendFeedback": "Visszajelzés küldése",
   "copyright": "© 2026 ranzak. Minden jog fenntartva.",
   "systemInfo": "Rendszerinformációk",
   "osType": "OS Típus",
@@ -11,6 +14,7 @@
   "credits": "Készítők",
   "creditsText": "A ranzakOS egy web-alapú operációs rendszer, amelynek célja a webfejlesztési készségek bemutatása és egy egyedi portfólió élmény nyújtása.",
   "developedBy": "Készítette",
+  "developedByLine": "Készítette {author} ❤️-vel és 💖-el",
   "contactMe": "Kapcsolatfelvétel",
   "legacy": {
     "title": "Korábbi verziók",
