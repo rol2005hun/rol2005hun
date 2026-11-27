@@ -181,14 +181,17 @@ const copyKey = async () => {
   width: 100vw;
   background: radial-gradient(circle at top right, #1e293b, #020617);
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
   color: #f8fafc;
   font-family:
     system-ui,
     -apple-system,
     sans-serif;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 1.5rem;
+  box-sizing: border-box;
   position: relative;
 }
 
@@ -224,7 +227,7 @@ const copyKey = async () => {
 .os-setup-window {
   width: 100%;
   max-width: 640px;
-  min-height: 520px;
+  margin: auto;
   background: rgba(15, 23, 42, 0.45);
   backdrop-filter: blur(40px) saturate(150%);
   border: 1px solid rgba(255, 255, 255, 0.1);
@@ -450,19 +453,74 @@ const copyKey = async () => {
   }
 }
 
-@media (max-width: 768px), (max-height: 700px) {
+@media (max-height: 850px) and (min-width: 769px) {
   .os-setup-window {
-    width: 100vw;
-    height: 100dvh;
+    padding: 2rem 3rem;
+  }
+
+  .os-setup-header {
+    margin-bottom: 1.25rem;
+
+    .os-logo {
+      width: 68px;
+      height: 68px;
+      margin-bottom: 1rem;
+      border-radius: 18px;
+
+      .icon {
+        font-size: 34px;
+      }
+    }
+
+    .os-title {
+      font-size: 1.75rem;
+    }
+
+    .os-subtitle {
+      font-size: 1rem;
+    }
+  }
+
+  .os-setup-body {
+    gap: 1.25rem;
+  }
+
+  .input-group input {
+    padding: 1rem 1.25rem;
+    font-size: 1.2rem;
+  }
+
+  .os-setup-footer {
+    margin-top: 1.75rem;
+    gap: 1rem;
+  }
+
+  .privacy-agreement-label {
+    margin-bottom: 0.25rem;
+  }
+
+  .os-btn-primary {
+    padding: 1rem;
+  }
+}
+
+@media (max-width: 768px), (max-height: 600px) {
+  .os-setup-container {
+    padding: 0;
+  }
+
+  .os-setup-window {
+    width: 100%;
+    min-height: 100dvh;
     max-width: none;
     border-radius: 0;
     border: none;
-    padding: 3rem 1.5rem 2.5rem 1.5rem;
+    padding: 4.5rem 1.5rem 2rem;
     background: transparent;
     box-shadow: none;
     backdrop-filter: none;
     justify-content: center;
-    gap: 2rem;
+    gap: 1.5rem;
     animation: fadeIn 0.5s ease-out;
   }
 

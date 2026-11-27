@@ -57,9 +57,17 @@
 
         <div class="actions-group">
           <div class="zoom-indicator" title="Zoom">{{ Math.round(zoomLevel * 100) }}%</div>
+          <button class="action-btn" @click="showFilePicker = true">
+            <Icon name="ph:folder-open-bold" />
+            <span class="btn-text">{{ $t('os.apps.files.openFromFiles') }}</span>
+          </button>
           <button class="action-btn" @click="clearCanvas">
             <Icon name="ph:trash-bold" />
             <span class="btn-text">{{ $t('os.apps.paint.actions.clear') }}</span>
+          </button>
+          <button class="action-btn" @click="saveToFiles">
+            <Icon name="ph:floppy-disk-bold" />
+            <span class="btn-text">{{ $t('os.apps.files.saveToFiles') }}</span>
           </button>
           <button class="action-btn primary" @click="saveImage">
             <Icon name="ph:download-simple-bold" />
@@ -134,10 +142,40 @@
           }"></div>
       </div>
     </div>
+
+    <!-- File picker modal -->
+    <div v-if="showFilePicker" class="modal-backdrop" @click.self="showFilePicker = false">
+      <div class="modal">
+        <div class="modal-header">
+          <span>{{ $t('os.apps.files.openFromFiles') }}</span>
+          <button class="modal-close" @click="showFilePicker = false"><Icon name="ph:x-bold" /></button>
+        </div>
+        <div class="modal-body">
+          <div v-if="pngFiles.length === 0" class="no-files">{{ $t('os.apps.files.noFiles') }}</div>
+          <button
+            v-for="f in pngFiles"
+            :key="f.id"
+            class="file-row"
+            @click="loadFromVfs(f.id)">
+            <img v-if="f.content" :src="f.content" class="file-row-thumb" alt="" />
+            <Icon v-else name="ph:image-fill" />
+            <span>{{ f.name }}</span>
+          </button>
+        </div>
+      </div>
+    </div>
   </div>
 </template>
 <script setup lang="ts">
-import { ref, onMounted, shallowRef, nextTick, watchEffect } from 'vue';
+import { ref, computed, onMounted, shallowRef, nextTick, watchEffect } from 'vue';
+import { useFileSystemStore } from '@/stores/features/os/useFileSystemStore';
+
+const fsStore = useFileSystemStore();
+const showFilePicker = ref(false);
+const currentFileId = ref<string | null>(null);
+const pngFiles = computed(() =>
+  fsStore.allNodes.filter((n) => n.type === 'file' && n.mimeType === 'image/png')
+);
 
 type ToolType = 'pencil' | 'eraser' | 'line' | 'rect' | 'circle';
 type HistoryState = { imgData: ImageData; width: number; height: number };
@@ -392,6 +430,8 @@ onMounted(() => {
             ctx.fillRect(0, 0, canvasWidth.value, canvasHeight.value);
             ctx.lineJoin = 'round';
             ctx.lineCap = 'round';
+            const pending = fsStore.consumePendingFile('image/png');
+            if (pending) loadFromVfs(pending);
           }
         }
       });
@@ -607,6 +647,44 @@ const saveImage = () => {
   link.href = canvas.toDataURL('image/png');
   link.click();
 };
+
+const saveToFiles = () => {
+  const canvas = canvasRef.value;
+  if (!canvas) return;
+  const dataUrl = canvas.toDataURL('image/png');
+  if (currentFileId.value) {
+    fsStore.updateFile(currentFileId.value, dataUrl);
+  } else {
+    const node = fsStore.createFile('pictures', `drawing-${Date.now()}.png`, dataUrl, 'image/png');
+    currentFileId.value = node.id;
+  }
+};
+
+const loadFromVfs = (id: string) => {
+  const node = fsStore.getNode(id);
+  if (!node || !node.content) return;
+  showFilePicker.value = false;
+  currentFileId.value = id;
+
+  const img = new Image();
+  img.onload = () => {
+    canvasWidth.value = img.width;
+    canvasHeight.value = img.height;
+    nextTick(() => {
+      if (canvasRef.value) {
+        ctx = canvasRef.value.getContext('2d');
+        if (ctx) {
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, img.width, img.height);
+          ctx.drawImage(img, 0, 0);
+          ctx.lineJoin = 'round';
+          ctx.lineCap = 'round';
+        }
+      }
+    });
+  };
+  img.src = node.content;
+};
 </script>
 
 <style scoped lang="scss">
@@ -618,6 +696,7 @@ const saveImage = () => {
   background: var(--os-window-bg);
   color: var(--os-text, #fff);
   overflow: hidden;
+  position: relative;
 }
 
 .toolbar {
@@ -868,5 +947,91 @@ const saveImage = () => {
   pointer-events: none;
   z-index: 5;
   background-color: rgba(0, 120, 212, 0.05);
+}
+
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.modal {
+  background: rgba(20, 20, 30, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  min-width: 320px;
+  max-width: 480px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+  overflow: hidden;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  font-size: 14px;
+  font-weight: 700;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.modal-close {
+  display: flex;
+  align-items: center;
+  padding: 4px;
+  border-radius: 8px;
+  background: transparent;
+  border: none;
+  color: var(--os-text);
+  cursor: pointer;
+  &:hover {
+    background: rgba(255, 255, 255, 0.1);
+  }
+}
+
+.modal-body {
+  padding: 10px;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.no-files {
+  padding: 20px;
+  text-align: center;
+  color: color-mix(in srgb, var(--os-text) 40%, transparent);
+  font-size: 13px;
+}
+
+.file-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: transparent;
+  border: none;
+  color: var(--os-text);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  width: 100%;
+  text-align: left;
+  transition: background 0.15s;
+  &:hover {
+    background: rgba(255, 255, 255, 0.08);
+  }
+}
+
+.file-row-thumb {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  object-fit: cover;
+  background: #fff;
 }
 </style>

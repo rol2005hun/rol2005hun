@@ -200,47 +200,62 @@ const handleEnter = async () => {
 };
 </script>
 
-<style scoped>
+<style scoped lang="scss">
 .terminal-app {
   height: 100%;
-  background: #000;
-  color: #0f0;
-  font-family: monospace;
-  padding: 10px;
+  background: #0d1117;
+  color: #c9d1d9;
+  font-family: 'Cascadia Code', 'Fira Code', 'JetBrains Mono', 'Consolas', monospace;
+  padding: 16px 18px;
   box-sizing: border-box;
   overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.output {
+  flex: 1;
 }
 
 .line {
-  line-height: 1.4;
-  font-size: 14px;
+  line-height: 1.6;
+  font-size: 13px;
   display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 1px;
 }
 
 .input-line {
   display: flex;
-  line-height: 1.4;
-  font-size: 14px;
+  align-items: center;
+  line-height: 1.6;
+  font-size: 13px;
+  margin-top: 2px;
 }
 
 .prompt {
   margin-right: 8px;
-  color: var(--os-text);
+  color: #58a6ff;
   white-space: pre;
+  font-weight: 600;
+  flex-shrink: 0;
 }
 
 .content {
   white-space: pre-wrap;
   word-break: break-all;
+  color: #c9d1d9;
 }
 
 input {
   background: transparent;
   border: none;
-  color: #0f0;
-  font-family: monospace;
-  font-size: 14px;
+  color: #e6edf3;
+  font-family: inherit;
+  font-size: 13px;
   flex: 1;
   outline: none;
+  caret-color: #58a6ff;
 }
 </style>

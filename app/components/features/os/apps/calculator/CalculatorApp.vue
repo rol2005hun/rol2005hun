@@ -253,13 +253,13 @@ onMounted(() => {
   align-items: flex-end;
   justify-content: flex-end;
   padding: 24px 20px;
-  background: color-mix(in srgb, var(--os-window-bg) 60%, rgba(0, 0, 0, 0.2));
-  border-radius: 16px;
-  margin-bottom: 20px;
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: 18px;
+  margin-bottom: 16px;
   height: 140px;
   min-height: 140px;
-  box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.1);
-  border: 1px solid color-mix(in srgb, var(--os-border, #444) 30%, transparent);
+  box-shadow: inset 0 2px 16px rgba(0, 0, 0, 0.2), inset 0 -1px 0 rgba(255,255,255,0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
 
   .history {
     font-size: 16px;
@@ -288,72 +288,80 @@ onMounted(() => {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   grid-template-rows: repeat(5, 1fr);
-  gap: 12px;
+  gap: 10px;
   flex: 1;
 
   button {
     border: none;
-    border-radius: 12px;
-    font-size: 22px;
+    border-radius: 14px;
+    font-size: 20px;
     font-weight: 400;
     cursor: pointer;
-    background: color-mix(in srgb, var(--os-window-bg) 80%, rgba(255, 255, 255, 0.05));
+    background: rgba(255, 255, 255, 0.05);
     color: var(--os-text);
-    border: 1px solid color-mix(in srgb, var(--os-border, #444) 20%, transparent);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-    transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    transition: all 0.13s cubic-bezier(0.4, 0, 0.2, 1);
     display: flex;
     align-items: center;
     justify-content: center;
+    backdrop-filter: blur(4px);
 
     &:hover {
-      background: color-mix(in srgb, var(--os-window-bg) 60%, rgba(255, 255, 255, 0.1));
-      transform: translateY(-2px);
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.14);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.1);
     }
 
     &:active {
-      transform: translateY(0);
-      background: color-mix(in srgb, var(--os-window-bg) 90%, rgba(0, 0, 0, 0.15));
-      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+      transform: scale(0.94) translateY(0);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+      background: rgba(255, 255, 255, 0.03);
     }
 
     &.action {
-      background: color-mix(in srgb, var(--os-window-bg) 70%, rgba(255, 255, 255, 0.15));
-      color: color-mix(in srgb, var(--os-text) 90%, transparent);
-      font-weight: 500;
+      background: rgba(255, 255, 255, 0.08);
+      color: color-mix(in srgb, var(--os-primary-color, #38bdf8) 85%, var(--os-text));
+      font-weight: 600;
+      font-size: 15px;
+      letter-spacing: 0.5px;
     }
 
     &.operator {
-      background: color-mix(in srgb, #0078d4 15%, transparent);
-      color: #0078d4;
-      border-color: color-mix(in srgb, #0078d4 30%, transparent);
-      font-size: 26px;
+      background: color-mix(in srgb, var(--os-primary-color, #38bdf8) 12%, transparent);
+      color: var(--os-primary-color, #38bdf8);
+      border-color: color-mix(in srgb, var(--os-primary-color, #38bdf8) 28%, transparent);
+      font-size: 24px;
       font-weight: 500;
 
       &:hover {
-        background: color-mix(in srgb, #0078d4 25%, transparent);
+        background: color-mix(in srgb, var(--os-primary-color, #38bdf8) 22%, transparent);
       }
 
       &.active {
-        background: color-mix(in srgb, #0078d4 35%, transparent);
-        border-color: color-mix(in srgb, #0078d4 50%, transparent);
+        background: color-mix(in srgb, var(--os-primary-color, #38bdf8) 32%, transparent);
+        border-color: color-mix(in srgb, var(--os-primary-color, #38bdf8) 55%, transparent);
+        box-shadow: 0 0 12px color-mix(in srgb, var(--os-primary-color, #38bdf8) 25%, transparent);
       }
     }
 
     &.equals {
-      background: #0078d4;
-      color: white;
-      border-color: #0078d4;
-      font-size: 26px;
+      background: var(--os-primary-color, #38bdf8);
+      color: var(--os-primary-text, #000);
+      border-color: transparent;
+      font-size: 24px;
+      font-weight: 600;
+      box-shadow: 0 4px 16px color-mix(in srgb, var(--os-primary-color, #38bdf8) 40%, transparent);
 
       &:hover {
-        background: #006abc;
-        border-color: #006abc;
+        filter: brightness(1.1);
+        box-shadow: 0 6px 24px color-mix(in srgb, var(--os-primary-color, #38bdf8) 55%, transparent);
       }
 
       &:active {
-        background: #005a9e;
+        filter: brightness(0.9);
+        transform: scale(0.93);
       }
     }
 

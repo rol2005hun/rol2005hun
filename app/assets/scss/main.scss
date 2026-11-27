@@ -3,12 +3,12 @@
 :root {
   --os-primary-color: #ffffff;
   --os-primary-text: #000000;
-  --os-taskbar-bg: rgba(20, 20, 20, 0.85);
-  --os-window-bg: rgba(30, 30, 30, 0.95);
-  --os-menu-bg: rgba(35, 35, 35, 0.9);
-  --os-border-color: rgba(255, 255, 255, 0.1);
+  --os-taskbar-bg: rgba(14, 14, 20, 0.88);
+  --os-window-bg: rgba(22, 22, 30, 0.95);
+  --os-menu-bg: rgba(28, 28, 38, 0.95);
+  --os-border-color: rgba(255, 255, 255, 0.09);
   --os-text: #ffffff;
-  --os-hover: rgba(255, 255, 255, 0.1);
+  --os-hover: rgba(255, 255, 255, 0.07);
 }
 
 :root[data-theme='light'] {
@@ -121,28 +121,28 @@ body {
 }
 
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 6px;
+  height: 6px;
 }
 
 ::-webkit-scrollbar-track {
   background: transparent;
-  border-radius: 4px;
+  border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(150, 150, 150, 0.3);
-  border-radius: 4px;
+  background: rgba(150, 150, 150, 0.2);
+  border-radius: 999px;
   transition: background 0.2s ease;
 
   &:hover {
-    background: rgba(150, 150, 150, 0.5);
+    background: rgba(150, 150, 150, 0.4);
   }
 }
 
 * {
   scrollbar-width: thin;
-  scrollbar-color: rgba(150, 150, 150, 0.3) transparent;
+  scrollbar-color: rgba(150, 150, 150, 0.2) transparent;
 }
 
 input,

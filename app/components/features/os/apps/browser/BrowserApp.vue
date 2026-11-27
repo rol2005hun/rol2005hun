@@ -173,31 +173,36 @@ const saveHistory = () => {
 .browser-toolbar {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px;
-  background-color: rgba(0, 0, 0, 0.2);
+  gap: 6px;
+  padding: 8px 12px;
+  background: rgba(0, 0, 0, 0.15);
   border-bottom: 1px solid var(--os-border-color);
+  backdrop-filter: blur(10px);
 }
 
 .nav-btn {
-  background: transparent;
-  border: none;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.07);
   color: var(--os-text);
   cursor: pointer;
-  padding: 6px;
-  border-radius: 4px;
+  padding: 7px;
+  border-radius: 8px;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: background-color 0.2s;
+  transition: all 0.18s ease;
 
   &:hover:not(:disabled) {
-    background-color: var(--os-text);
-    opacity: 0.1;
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.15);
+  }
+
+  &:active:not(:disabled) {
+    transform: scale(0.93);
   }
 
   &:disabled {
-    opacity: 0.3;
+    opacity: 0.25;
     cursor: not-allowed;
   }
 }
@@ -209,26 +214,27 @@ const saveHistory = () => {
 
 .address-bar {
   width: 100%;
-  padding: 6px 12px;
-  border-radius: 16px;
+  padding: 7px 14px;
+  border-radius: 10px;
   border: 1px solid var(--os-border-color);
-  background-color: rgba(0, 0, 0, 0.3);
+  background: rgba(0, 0, 0, 0.25);
   color: var(--os-text);
   font-family: inherit;
   font-size: 13px;
   outline: none;
+  transition: all 0.2s ease;
 
   &:focus {
-    border-color: var(--os-text);
-    opacity: 0.3;
-    background-color: rgba(0, 0, 0, 0.4);
+    border-color: var(--os-primary-color, rgba(255,255,255,0.4));
+    background: rgba(0, 0, 0, 0.4);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--os-primary-color, #fff) 12%, transparent);
   }
 }
 
 .browser-content {
   flex: 1;
   position: relative;
-  background-color: var(--os-text);
+  background-color: #fff;
 }
 
 .browser-iframe {

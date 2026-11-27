@@ -232,6 +232,34 @@
 
               <div class="setting-row">
                 <div class="label-group">
+                  <span>{{ $t('os.apps.settings.showMusic') }}</span>
+                  <p>{{ $t('os.apps.settings.musicDesc') }}</p>
+                </div>
+                <label class="switch">
+                  <input
+                    type="checkbox"
+                    :checked="themeStore.activeWidgets.music"
+                    @change="themeStore.toggleWidget('music')" />
+                  <span class="slider"></span>
+                </label>
+              </div>
+
+              <div class="setting-row">
+                <div class="label-group">
+                  <span>{{ $t('os.apps.settings.showTodo') }}</span>
+                  <p>{{ $t('os.apps.settings.todoDesc') }}</p>
+                </div>
+                <label class="switch">
+                  <input
+                    type="checkbox"
+                    :checked="themeStore.activeWidgets.todo"
+                    @change="themeStore.toggleWidget('todo')" />
+                  <span class="slider"></span>
+                </label>
+              </div>
+
+              <div class="setting-row">
+                <div class="label-group">
                   <span>{{ $t('os.apps.settings.floatingTaskbar') }}</span>
                   <p>{{ $t('os.apps.settings.floatingTaskbarDesc') }}</p>
                 </div>

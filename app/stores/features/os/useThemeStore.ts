@@ -93,32 +93,44 @@ export const useThemeStore = defineStore('os-theme', () => {
   });
   const accentColor = ref<string>(accentColorCookie.value || '');
 
+  const defaultActiveWidgets: Record<string, boolean> = {
+    clock: true,
+    stats: true,
+    welcome: true,
+    music: false,
+    todo: false
+  };
+
   const activeWidgetsCookie = useCookie<Record<string, boolean>>('os-active-widgets', {
-    default: () => ({
-      clock: true,
-      stats: true,
-      welcome: true
-    }),
+    default: () => ({ ...defaultActiveWidgets }),
     watch: true,
     maxAge: 31536000
   });
-  const activeWidgets = ref<Record<string, boolean>>(
-    activeWidgetsCookie.value || { clock: true, stats: true, welcome: true }
-  );
+  const activeWidgets = ref<Record<string, boolean>>({
+    ...defaultActiveWidgets,
+    ...(activeWidgetsCookie.value || {})
+  });
+
+  const defaultWidgetPositions: Record<string, { x: number; y: number }> = {
+    clock: { x: 80, y: 60 },
+    stats: { x: -80, y: 60 },
+    welcome: { x: -80, y: 300 },
+    music: { x: -80, y: 480 },
+    todo: { x: 80, y: 300 }
+  };
 
   const widgetPositionsCookie = useCookie<Record<string, { x: number; y: number }>>(
     'os-widget-positions',
     {
-      default: () => ({
-        clock: { x: 80, y: 60 },
-        stats: { x: -80, y: 60 },
-        welcome: { x: -80, y: 300 }
-      }),
+      default: () => ({ ...defaultWidgetPositions }),
       watch: true,
       maxAge: 31536000
     }
   );
-  const widgetPositions = ref(widgetPositionsCookie.value || {});
+  const widgetPositions = ref<Record<string, { x: number; y: number }>>({
+    ...defaultWidgetPositions,
+    ...(widgetPositionsCookie.value || {})
+  });
 
   if (import.meta.client) {
     if (customWallpaperCookie.value === 'localstorage') {

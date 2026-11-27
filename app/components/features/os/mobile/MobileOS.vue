@@ -12,7 +12,12 @@
 
     <transition name="app-scale">
       <div v-if="activeAppId" :key="'app-' + activeAppId" class="active-app-container">
-        <component :is="appComponents[activeAppId]" />
+        <Suspense>
+          <component :is="appComponents[activeAppId]" />
+          <template #fallback>
+            <AppLoading :app-id="activeAppId" />
+          </template>
+        </Suspense>
       </div>
 
       <div v-else key="home" class="home-screen">
@@ -38,8 +43,10 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted, defineAsyncComponent, computed, type Component } from 'vue';
+import { ref, onMounted, onUnmounted, computed } from 'vue';
 import { useAppRegistry } from '@/stores/features/os/useAppRegistry';
+import AppLoading from '@/components/features/os/shared/AppLoading.vue';
+import { appComponents } from '@/utils/os/appComponents';
 
 const appRegistry = useAppRegistry();
 
@@ -50,31 +57,6 @@ const mobileVisibleApps = computed(() => {
     return true;
   });
 });
-
-const appComponents: Record<string, Component> = {
-  settings: defineAsyncComponent(
-    () => import('@/components/features/os/apps/settings/SettingsApp.vue')
-  ),
-  paint: defineAsyncComponent(() => import('@/components/features/os/apps/paint/PaintApp.vue')),
-  calculator: defineAsyncComponent(
-    () => import('@/components/features/os/apps/calculator/CalculatorApp.vue')
-  ),
-  games: defineAsyncComponent(() => import('@/components/features/os/apps/games/GamesApp.vue')),
-  notepad: defineAsyncComponent(
-    () => import('@/components/features/os/apps/notepad/NotepadApp.vue')
-  ),
-  browser: defineAsyncComponent(
-    () => import('@/components/features/os/apps/browser/BrowserApp.vue')
-  ),
-  terminal: defineAsyncComponent(
-    () => import('@/components/features/os/apps/terminal/TerminalApp.vue')
-  ),
-  about: defineAsyncComponent(() => import('@/components/features/os/apps/about/AboutApp.vue')),
-  projects: defineAsyncComponent(
-    () => import('@/components/features/os/apps/projects/ProjectsApp.vue')
-  ),
-  music: defineAsyncComponent(() => import('@/components/features/os/apps/music/MusicApp.vue'))
-};
 
 const currentTime = ref('');
 const activeAppId = ref<string | null>(null);

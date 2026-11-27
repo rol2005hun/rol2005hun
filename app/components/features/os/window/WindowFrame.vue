@@ -31,7 +31,12 @@
     </div>
 
     <div class="window-body">
-      <component :is="appComponents[windowInfo.appId]" />
+      <Suspense>
+        <component :is="appComponents[windowInfo.appId]" />
+        <template #fallback>
+          <AppLoading :app-id="windowInfo.appId" :title-key="windowInfo.titleKey" />
+        </template>
+      </Suspense>
     </div>
 
     <div
@@ -42,47 +47,12 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref, defineAsyncComponent, type Component } from 'vue';
+import { computed, ref } from 'vue';
 import { useWindowStore } from '@/stores/features/os/useWindowStore';
 import type { OSWindow } from '@/stores/features/os/useWindowStore';
 import AppIcon from '@/components/features/os/shared/AppIcon.vue';
-
-const appComponents: Record<string, Component> = {
-  settings: defineAsyncComponent(
-    () => import('@/components/features/os/apps/settings/SettingsApp.vue')
-  ),
-  paint: defineAsyncComponent(() => import('@/components/features/os/apps/paint/PaintApp.vue')),
-  calculator: defineAsyncComponent(
-    () => import('@/components/features/os/apps/calculator/CalculatorApp.vue')
-  ),
-  games: defineAsyncComponent(() => import('@/components/features/os/apps/games/GamesApp.vue')),
-  notepad: defineAsyncComponent(
-    () => import('@/components/features/os/apps/notepad/NotepadApp.vue')
-  ),
-  browser: defineAsyncComponent(
-    () => import('@/components/features/os/apps/browser/BrowserApp.vue')
-  ),
-  terminal: defineAsyncComponent(
-    () => import('@/components/features/os/apps/terminal/TerminalApp.vue')
-  ),
-  about: defineAsyncComponent(() => import('@/components/features/os/apps/about/AboutApp.vue')),
-  projects: defineAsyncComponent(
-    () => import('@/components/features/os/apps/projects/ProjectsApp.vue')
-  ),
-  music: defineAsyncComponent(() => import('@/components/features/os/apps/music/MusicApp.vue')),
-  contact: defineAsyncComponent(
-    () => import('@/components/features/os/apps/contact/ContactApp.vue')
-  ),
-  changelog: defineAsyncComponent(
-    () => import('@/components/features/os/apps/changelog/ChangelogApp.vue')
-  ),
-  calendar: defineAsyncComponent(
-    () => import('@/components/features/os/apps/calendar/CalendarApp.vue')
-  ),
-  weather: defineAsyncComponent(
-    () => import('@/components/features/os/apps/weather/WeatherApp.vue')
-  )
-};
+import AppLoading from '@/components/features/os/shared/AppLoading.vue';
+import { appComponents } from '@/utils/os/appComponents';
 
 const props = defineProps<{
   windowInfo: OSWindow;
@@ -243,10 +213,10 @@ const toggleMaximize = () => {
   flex-direction: column;
   min-width: 550px;
   min-height: 450px;
-  background: var(--os-window-bg, rgba(30, 30, 30, 0.85));
-  border: 1px solid var(--os-border-color, rgba(255, 255, 255, 0.15));
-  border-radius: 12px;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  background: var(--os-window-bg, rgba(18, 18, 24, 0.92));
+  border: 1px solid var(--os-border-color, rgba(255, 255, 255, 0.1));
+  border-radius: 14px;
+  box-shadow: 0 20px 60px -10px rgba(0, 0, 0, 0.6), 0 2px 10px rgba(0, 0, 0, 0.3);
   overflow: hidden;
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
@@ -277,14 +247,16 @@ const toggleMaximize = () => {
 }
 
 .window-header {
-  height: 40px;
+  height: 44px;
   display: flex;
   justify-content: space-between;
   align-items: center;
   padding: 0 16px;
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(255, 255, 255, 0.04);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
   user-select: none;
   cursor: default;
+  backdrop-filter: blur(10px);
 }
 
 .window-title {

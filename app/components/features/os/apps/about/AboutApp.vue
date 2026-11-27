@@ -160,9 +160,9 @@ const openContact = () => {
 .about-header {
   display: flex;
   align-items: center;
-  gap: 20px;
-  padding: 30px;
-  background: linear-gradient(to bottom, var(--os-border-color), transparent);
+  gap: 24px;
+  padding: 32px 32px 28px;
+  background: linear-gradient(to bottom, rgba(255,255,255,0.04), transparent);
   border-bottom: 1px solid var(--os-border-color);
 
   @media (max-width: 600px) {
@@ -175,19 +175,20 @@ const openContact = () => {
   .os-logo {
     width: 80px;
     height: 80px;
-    border-radius: 16px;
+    border-radius: 20px;
     background: linear-gradient(135deg, #4f46e5, #3b82f6);
     display: flex;
     justify-content: center;
     align-items: center;
-    color: var(--os-text);
-    box-shadow: 0 8px 16px rgba(59, 130, 246, 0.3);
+    color: white;
+    box-shadow: 0 12px 30px rgba(79, 70, 229, 0.4), 0 0 0 1px rgba(255,255,255,0.1);
+    flex-shrink: 0;
   }
 
   .os-info {
     h1 {
-      margin: 0 0 5px 0;
-      font-size: 28px;
+      margin: 0 0 6px 0;
+      font-size: 26px;
       font-weight: 700;
       letter-spacing: -0.5px;
     }
@@ -196,7 +197,7 @@ const openContact = () => {
       display: flex;
       align-items: center;
       gap: 10px;
-      margin-bottom: 2px;
+      margin-bottom: 4px;
 
       @media (max-width: 600px) {
         justify-content: center;
@@ -206,27 +207,30 @@ const openContact = () => {
       }
 
       .version {
+        font-size: 14px;
         font-weight: 500;
         margin: 0;
+        opacity: 0.75;
       }
 
       .changelog-btn {
         display: flex;
         align-items: center;
         gap: 5px;
-        padding: 3px 8px;
+        padding: 3px 10px;
         font-size: 12px;
         font-weight: 600;
-        background: var(--os-hover);
-        border: 1px solid var(--os-border-color);
-        border-radius: 6px;
+        background: rgba(255,255,255,0.07);
+        border: 1px solid rgba(255,255,255,0.12);
+        border-radius: 20px;
         color: var(--os-text);
         cursor: pointer;
-        transition: all 0.2s ease;
+        transition: all 0.18s ease;
+        font-family: inherit;
 
         &:hover {
-          background: var(--os-hover);
-          border-color: color-mix(in srgb, var(--os-text) 0.3%, transparent);
+          background: rgba(255,255,255,0.12);
+          transform: translateY(-1px);
         }
 
         &:active {
@@ -237,7 +241,7 @@ const openContact = () => {
 
     p {
       margin: 0;
-      color: color-mix(in srgb, var(--os-text) 70%, transparent);
+      opacity: 0.6;
 
       &.copyright {
         font-size: 12px;
@@ -247,10 +251,10 @@ const openContact = () => {
 }
 
 .about-content {
-  padding: 30px;
+  padding: 28px 32px;
   display: flex;
   flex-direction: column;
-  gap: 30px;
+  gap: 28px;
 
   @media (max-width: 600px) {
     padding: 20px;
@@ -260,35 +264,37 @@ const openContact = () => {
 
 .info-section {
   h2 {
-    margin: 0 0 15px 0;
-    font-size: 16px;
+    margin: 0 0 14px 0;
+    font-size: 11px;
     text-transform: uppercase;
-    letter-spacing: 1px;
-    color: color-mix(in srgb, var(--os-text) 0.5%, transparent);
-    border-bottom: 1px solid var(--os-border-color);
+    letter-spacing: 1.5px;
+    opacity: 0.4;
     padding-bottom: 8px;
+    border-bottom: 1px solid var(--os-border-color);
   }
 }
 
 .info-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 12px;
+  gap: 8px;
 
   .info-item {
     display: flex;
     justify-content: space-between;
-    padding: 8px 12px;
-    background-color: var(--os-hover);
-    border-radius: 8px;
-    border: 1px solid var(--os-border-color);
+    padding: 10px 14px;
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.07);
 
     .label {
-      color: color-mix(in srgb, var(--os-text) 0.6%, transparent);
+      opacity: 0.55;
+      font-size: 13px;
     }
 
     .value {
       font-weight: 500;
+      font-size: 13px;
     }
   }
 }
@@ -303,7 +309,7 @@ const openContact = () => {
 
   .legacy-buttons {
     display: flex;
-    gap: 16px;
+    gap: 12px;
 
     @media (max-width: 600px) {
       flex-direction: column;
@@ -316,26 +322,32 @@ const openContact = () => {
       align-items: center;
       gap: 10px;
       padding: 20px 16px;
-      background: var(--os-hover);
-      border: 1px solid var(--os-border-color);
-      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
       color: var(--os-text);
       cursor: pointer;
       transition: all 0.2s ease;
+      font-family: inherit;
 
       &:hover {
-        background: var(--os-hover);
         transform: translateY(-2px);
-        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
 
         &.v1 {
           border-color: #f59e0b;
           color: #f59e0b;
+          background: rgba(245, 158, 11, 0.08);
         }
         &.v2 {
           border-color: #10b981;
           color: #10b981;
+          background: rgba(16, 185, 129, 0.08);
         }
+      }
+
+      &:active {
+        transform: scale(0.97);
       }
 
       span {
@@ -348,29 +360,30 @@ const openContact = () => {
 
 .credits-text {
   line-height: 1.6;
-  color: color-mix(in srgb, var(--os-text) 80%, transparent);
-  margin-bottom: 15px;
+  color: color-mix(in srgb, var(--os-text) 70%, transparent);
+  font-size: 14px;
+  margin-bottom: 14px;
 }
 
 .author-credits {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   padding: 12px 16px;
-  background-color: rgba(59, 130, 246, 0.1);
-  border-left: 3px solid #3b82f6;
-  border-radius: 4px;
+  background: rgba(79, 70, 229, 0.08);
+  border-left: 3px solid #4f46e5;
+  border-radius: 0 10px 10px 0;
   margin-bottom: 20px;
 }
 
 .links {
   display: flex;
-  gap: 15px;
+  gap: 10px;
   flex-wrap: wrap;
 
   @media (max-width: 600px) {
     flex-direction: column;
-    gap: 10px;
+    gap: 8px;
 
     a,
     .contact-me-btn {
@@ -383,21 +396,27 @@ const openContact = () => {
   .contact-me-btn {
     display: flex;
     align-items: center;
-    gap: 6px;
-    color: #60a5fa;
+    gap: 7px;
+    color: var(--os-primary-color, #60a5fa);
     text-decoration: none;
     padding: 8px 16px;
-    background-color: rgba(96, 165, 250, 0.1);
-    border-radius: 20px;
-    border: none;
-    font-size: 1rem;
+    background: color-mix(in srgb, var(--os-primary-color, #60a5fa) 10%, transparent);
+    border-radius: 10px;
+    border: 1px solid color-mix(in srgb, var(--os-primary-color, #60a5fa) 20%, transparent);
+    font-size: 13px;
+    font-weight: 500;
     font-family: inherit;
     cursor: pointer;
     transition: all 0.2s;
 
     &:hover {
-      background-color: rgba(96, 165, 250, 0.2);
-      transform: translateY(-2px);
+      background: color-mix(in srgb, var(--os-primary-color, #60a5fa) 18%, transparent);
+      transform: translateY(-1px);
+      border-color: color-mix(in srgb, var(--os-primary-color, #60a5fa) 35%, transparent);
+    }
+
+    &:active {
+      transform: scale(0.96);
     }
   }
 }

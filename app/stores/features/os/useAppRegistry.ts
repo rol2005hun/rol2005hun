@@ -131,6 +131,15 @@ export const useAppRegistry = defineStore('os-app-registry', () => {
       showOnDesktop: false
     },
     {
+      id: 'files',
+      nameKey: 'os.apps.files.name',
+      icon: 'ph:folder-open-fill',
+      defaultWidth: 900,
+      defaultHeight: 580,
+      allowMultipleInstances: false,
+      showOnDesktop: true
+    },
+    {
       id: 'changelog',
       nameKey: 'os.apps.changelog.title',
       icon: 'ph:list-dashes-bold',

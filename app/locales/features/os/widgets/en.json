@@ -2,5 +2,9 @@
   "goodMorning": "Good Morning",
   "goodAfternoon": "Good Afternoon",
   "goodEvening": "Good Evening",
-  "welcomeMsg": "Have a productive day!"
+  "welcomeMsg": "Have a productive day!",
+  "musicIdle": "Nothing playing",
+  "todo": "To-Do",
+  "todoEmpty": "All done! 🎉",
+  "todoPlaceholder": "Add a task..."
 }

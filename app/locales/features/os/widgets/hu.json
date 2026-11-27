@@ -2,5 +2,9 @@
   "goodMorning": "Jó reggelt",
   "goodAfternoon": "Szép napot",
   "goodEvening": "Jó estét",
-  "welcomeMsg": "Legyen produktív napod!"
+  "welcomeMsg": "Legyen produktív napod!",
+  "musicIdle": "Nincs lejátszás alatt",
+  "todo": "Teendők",
+  "todoEmpty": "Nincs teendő 🎉",
+  "todoPlaceholder": "Új teendő..."
 }

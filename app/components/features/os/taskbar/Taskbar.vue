@@ -305,20 +305,33 @@ const openCalendar = () => {
   color: var(--os-text, #ffffff);
   height: 38px;
   width: 38px;
-  border-radius: 6px;
+  border-radius: 10px;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all 0.18s ease;
+  position: relative;
 
   &:hover {
     background: var(--os-hover, rgba(255, 255, 255, 0.1));
+    transform: scale(1.06);
   }
 
   &.active {
-    background: var(--os-active, rgba(255, 255, 255, 0.2));
-    box-shadow: inset 0 -2px 0 var(--os-primary-color, #fff);
+    background: rgba(255, 255, 255, 0.1);
+
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 16px;
+      height: 3px;
+      border-radius: 999px;
+      background: var(--os-primary-color, #fff);
+    }
   }
 }
 
