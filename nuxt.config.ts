@@ -3,7 +3,7 @@ export default defineNuxtConfig({
     head: {
       title: 'ranzakOS v3',
       link: [{ rel: 'icon', type: 'image/jpeg', href: '/logo.JPG' }],
-      script: [{ src: 'https://ranzak.dev/merry-xmas.js', defer: true }]
+      script: [{ src: '/global-inject.js', defer: true }]
     }
   },
   typescript: {
