@@ -2783,7 +2783,12 @@
     btn.addEventListener('click', onBtnClick);
     window.addEventListener('pointerdown', onFirstInteraction, { once: true });
     window.addEventListener('keydown', onFirstInteraction, { once: true });
-    tryUnlock();
+
+    // Only create AudioContext immediately if the user already interacted with the page;
+    // otherwise wait for the first user gesture to avoid browser autoplay warnings.
+    if (navigator.userActivation && navigator.userActivation.hasBeenActive) {
+      tryUnlock();
+    }
 
     requestAnimationFrame(() => {
       btn.style.opacity = '0.9';
