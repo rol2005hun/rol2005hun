@@ -160,7 +160,7 @@
   canvas.style.width = '100vw';
   canvas.style.height = '100vh';
   canvas.style.pointerEvents = 'none';
-  canvas.style.zIndex = '99999';
+  canvas.style.zIndex = '2147483646';
   canvas.style.opacity = '0';
   canvas.style.transition = 'opacity 0.7s ease';
 
@@ -170,10 +170,29 @@
   overlayBg.style.position = 'fixed';
   overlayBg.style.inset = '0';
   overlayBg.style.background = '#090e1c';
-  overlayBg.style.pointerEvents = 'none';
-  overlayBg.style.zIndex = '99998';
+  overlayBg.style.pointerEvents = 'auto';
+  overlayBg.style.touchAction = 'none';
+  overlayBg.style.userSelect = 'none';
+  overlayBg.style.zIndex = '2147483645';
   overlayBg.style.opacity = '0';
   overlayBg.style.transition = 'opacity 0.7s ease';
+
+  // Lock page scrolling & hide scrollbars while the fullscreen animation plays
+  const prevHtmlOverflow = document.documentElement.style.overflow;
+  const prevBodyOverflow = document.body.style.overflow;
+  const prevHtmlOverscroll = document.documentElement.style.overscrollBehavior;
+  document.documentElement.style.overflow = 'hidden';
+  document.body.style.overflow = 'hidden';
+  document.documentElement.style.overscrollBehavior = 'none';
+  if (document.activeElement && typeof document.activeElement.blur === 'function') {
+    document.activeElement.blur();
+  }
+
+  function blockScroll(e) {
+    e.preventDefault();
+  }
+  overlayBg.addEventListener('wheel', blockScroll, { passive: false });
+  overlayBg.addEventListener('touchmove', blockScroll, { passive: false });
 
   document.body.appendChild(overlayBg);
   document.body.appendChild(canvas);
@@ -2693,7 +2712,7 @@
     btn.style.position = 'fixed';
     btn.style.right = '20px';
     btn.style.bottom = '20px';
-    btn.style.zIndex = '100000';
+    btn.style.zIndex = '2147483647';
     btn.style.width = '42px';
     btn.style.height = '42px';
     btn.style.borderRadius = '9999px';
@@ -3041,10 +3060,20 @@
   const startTime = performance.now();
   let stopped = false;
 
+  function unlockPageInteraction() {
+    overlayBg.style.pointerEvents = 'none';
+    document.documentElement.style.overflow = prevHtmlOverflow;
+    document.body.style.overflow = prevBodyOverflow;
+    document.documentElement.style.overscrollBehavior = prevHtmlOverscroll;
+  }
+
   function cleanup() {
     if (stopped) return;
     stopped = true;
     window.removeEventListener('keydown', onKeyDown);
+    overlayBg.removeEventListener('wheel', blockScroll);
+    overlayBg.removeEventListener('touchmove', blockScroll);
+    unlockPageInteraction();
     audio.destroy();
     canvas.remove();
     overlayBg.remove();
@@ -3052,11 +3081,14 @@
 
   function onKeyDown(e) {
     if (e.key === 'Escape') {
+      unlockPageInteraction();
       overlayBg.style.opacity = '0';
       canvas.style.opacity = '0';
       audio.fadeOutAndStop(0.35);
       setTimeout(cleanup, 400);
+      return;
     }
+    e.preventDefault();
   }
   window.addEventListener('keydown', onKeyDown);
 
@@ -3075,6 +3107,7 @@
 
     audio.update(elapsed);
     if (elapsed > 25600) {
+      unlockPageInteraction();
       audio.fadeOutAndStop(1.8);
     }
 
