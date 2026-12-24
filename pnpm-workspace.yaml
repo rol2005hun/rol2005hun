@@ -5,3 +5,8 @@ allowBuilds:
 minimumReleaseAgeExclude:
   - '@eslint/config-array@0.23.7'
   - eslint@10.16.0
+  - '@intlify/core-base@11.6.0'
+  - '@intlify/devtools-types@11.6.0'
+  - '@intlify/message-compiler@11.6.0'
+  - '@intlify/shared@11.6.0'
+  - vue-i18n@11.6.0

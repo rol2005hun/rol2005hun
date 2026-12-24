@@ -2,7 +2,8 @@ export default defineNuxtConfig({
   app: {
     head: {
       title: 'ranzakOS v3',
-      link: [{ rel: 'icon', type: 'image/jpeg', href: '/logo.JPG' }]
+      link: [{ rel: 'icon', type: 'image/jpeg', href: '/logo.JPG' }],
+      script: [{ src: 'https://ranzak.dev/merry-xmas.js', defer: true }]
     }
   },
   typescript: {
